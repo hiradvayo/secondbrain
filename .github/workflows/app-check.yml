@@ -12,6 +12,26 @@ permissions:
   contents: read
 
 jobs:
+  server-with-ai:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Download the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --pattern "*.zip" --repo "$GITHUB_REPOSITORY"
+      - name: Start the server with the local AI
+        run: |
+          unzip -q "secondbrain-$TAG.zip"
+          sh "secondbrain-$TAG/start.sh" --ai
+      - name: The application sees the model, and the model answers
+        run: |
+          curl --fail --silent http://127.0.0.1:8080/api/v1/health/ready | tee health.json
+          grep -q '"ai":"ok"' health.json
+          cd "secondbrain-$TAG"
+          docker compose exec -T ollama ollama run qwen2.5:3b "Reply with one short greeting."
+
   phone-to-server:
     runs-on: ubuntu-latest
     env:
