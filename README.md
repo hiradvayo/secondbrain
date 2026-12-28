@@ -3,9 +3,9 @@
 A personal knowledge space: save notes, links, documents, ideas and quotes, and find them again.
 English and Persian. AI runs locally through [Ollama](https://ollama.com).
 
-**Status: phase 2 of 10 (accounts).** Invite-only accounts, sign-in, device management, the database
-with per-user isolation, both languages and the Docker stack work. Saving content and the assistant are
-not built yet.
+**Status: phase 3 of 10 (library).** Invite-only accounts, notes, links, articles, ideas, quotes and
+resources with tags and favorites, a rich text editor saved as Markdown, both languages and the Docker
+stack work. Search, file uploads and the assistant are not built yet.
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the plan.
 
 ## Download

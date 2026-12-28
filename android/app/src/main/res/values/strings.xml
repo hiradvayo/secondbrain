@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="explain">This app connects to a SecondBrain server that you or someone you trust is running. Enter its address, or paste your invitation link.</string>
-    <string name="address_hint">192.168.1.20:8080</string>
+    <string name="address_hint">For example 192.168.1.20:8080</string>
     <string name="connect">Connect</string>
     <string name="bad_address">That is not an address this app can use. Servers outside your home network need https.</string>
     <string name="unreachable">Could not reach the server. Check that it is running and that this phone can see it.</string>

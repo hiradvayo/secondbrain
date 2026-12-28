@@ -11,6 +11,10 @@
 	}
 
 	handle /api/* {
+		# Far more than the longest note, far less than would exhaust memory.
+		request_body {
+			max_size 3MB
+		}
 		reverse_proxy backend:8000
 	}
 

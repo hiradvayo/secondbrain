@@ -1,7 +1,7 @@
 # SecondBrain __VERSION__
 
-An early version: accounts, invitations, settings and both languages work. **Saving notes, search and
-the AI assistant are not built yet.**
+An early version: accounts, invitations, the library with a rich text editor, tags, favorites and both
+languages work. **Search, file uploads and the AI assistant are not built yet.**
 
 ## Run the server
 

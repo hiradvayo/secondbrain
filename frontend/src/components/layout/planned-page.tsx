@@ -8,7 +8,7 @@ export async function PlannedPage({
   section,
   phase,
 }: {
-  section: Exclude<Section, "settings">;
+  section: Exclude<Section, "settings" | "library">;
   phase: number;
 }) {
   const [t, format] = await Promise.all([getTranslations("planned"), getFormatter()]);

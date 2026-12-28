@@ -1,8 +1,13 @@
 import { setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
 
-import { PlannedPage } from "@/components/layout/planned-page";
+import { LibraryView } from "@/features/items/library-view";
 
 export default async function Page({ params }: PageProps<"/[locale]/library">) {
   setRequestLocale((await params).locale);
-  return <PlannedPage section="library" phase={3} />;
+  return (
+    <Suspense>
+      <LibraryView />
+    </Suspense>
+  );
 }

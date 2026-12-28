@@ -143,8 +143,9 @@ jobs:
         run: |
           sha256sum secondbrain-* > SHA256SUMS.txt
           cat > notes.md <<NOTES
-          An early preview. Accounts, invitations, settings, English and Persian work.
-          **Saving notes, search and the AI assistant are not built yet.**
+          An early preview. Accounts, invitations, the library (notes, links, articles, ideas, quotes,
+          resources), tags, favorites and a rich text editor work, in English and Persian.
+          **Search, file uploads and the AI assistant are not built yet.**
 
           - **Server (Windows, Mac, Linux):** download the zip, then follow its README. Needs Docker.
           - **Android app:** download the APK. It connects to a server you run; it has no server or AI inside.

@@ -308,7 +308,7 @@ Each phase ends with passing tests, a demo and updated documentation before the 
 |---|---|---|
 | 1. Foundation | Repository, Compose stack, design tokens, app shell, **landing page**, CI | One command starts everything; health checks pass |
 | 2. Auth and database | Schema, migrations, register/login/logout, account settings | Tests prove one user cannot reach another's data |
-| 3. Library | Item CRUD, tags, favorites, library, details, **note editor** | All seven types can be created, edited, deleted in the browser |
+| 3. Library | Item CRUD, tags, favorites, library, details, **note editor** | Six types can be created, edited, deleted in the browser; the seventh, files, arrives with uploads in phase 5 |
 | 4. Dashboard and collections | Dashboard, quick capture, collections, tag-based suggestions | Items can belong to several collections |
 | 5. Search and files | Keyword search, filters, uploads, storage, **import/export** | An export imports into a fresh account without loss of text, tags or collections (attachments included in the zip) |
 | 6. Processing and embeddings | Worker, PDF and web page extraction, chunking, embeddings | An uploaded PDF reaches "ready"; bad files fail with a clear message |

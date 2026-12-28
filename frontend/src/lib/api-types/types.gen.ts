@@ -65,6 +65,194 @@ export type InviteOut = {
 };
 
 /**
+ * ItemIn
+ */
+export type ItemIn = {
+    /**
+     * Content
+     */
+    content?: string;
+    /**
+     * Description
+     */
+    description?: string;
+    /**
+     * Is Favorite
+     */
+    is_favorite?: boolean;
+    /**
+     * Source Author
+     */
+    source_author?: string;
+    /**
+     * Source Url
+     */
+    source_url?: string;
+    /**
+     * Tags
+     */
+    tags?: Array<string>;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Type
+     */
+    type: 'note' | 'link' | 'article' | 'idea' | 'quote' | 'resource';
+};
+
+/**
+ * ItemOut
+ */
+export type ItemOut = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Description
+     */
+    description: string;
+    /**
+     * Excerpt
+     */
+    excerpt: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Is Favorite
+     */
+    is_favorite: boolean;
+    /**
+     * Source Author
+     */
+    source_author: string;
+    /**
+     * Source Url
+     */
+    source_url: string;
+    /**
+     * Tags
+     */
+    tags: Array<TagRef>;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Type
+     */
+    type: 'note' | 'link' | 'article' | 'idea' | 'quote' | 'resource' | 'file';
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * ItemPage
+ */
+export type ItemPage = {
+    /**
+     * Items
+     */
+    items: Array<ItemSummary>;
+    /**
+     * Next Cursor
+     */
+    next_cursor: string | null;
+};
+
+/**
+ * ItemPatch
+ *
+ * Only the fields that are sent change.
+ */
+export type ItemPatch = {
+    /**
+     * Content
+     */
+    content?: string | null;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Is Favorite
+     */
+    is_favorite?: boolean | null;
+    /**
+     * Source Author
+     */
+    source_author?: string | null;
+    /**
+     * Source Url
+     */
+    source_url?: string | null;
+    /**
+     * Tags
+     */
+    tags?: Array<string> | null;
+    /**
+     * Title
+     */
+    title?: string | null;
+    /**
+     * Type
+     */
+    type?: 'note' | 'link' | 'article' | 'idea' | 'quote' | 'resource' | null;
+};
+
+/**
+ * ItemSummary
+ */
+export type ItemSummary = {
+    /**
+     * Created At
+     */
+    created_at: string;
+    /**
+     * Excerpt
+     */
+    excerpt: string;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Is Favorite
+     */
+    is_favorite: boolean;
+    /**
+     * Source Url
+     */
+    source_url: string;
+    /**
+     * Tags
+     */
+    tags: Array<TagRef>;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Type
+     */
+    type: 'note' | 'link' | 'article' | 'idea' | 'quote' | 'resource' | 'file';
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
  * Liveness
  */
 export type Liveness = {
@@ -214,6 +402,48 @@ export type SessionOut = {
      * User Agent
      */
     user_agent: string;
+};
+
+/**
+ * TagIn
+ */
+export type TagIn = {
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
+ * TagOut
+ */
+export type TagOut = {
+    /**
+     * Count
+     */
+    count: number;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
+};
+
+/**
+ * TagRef
+ */
+export type TagRef = {
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Name
+     */
+    name: string;
 };
 
 /**
@@ -588,3 +818,297 @@ export type RevokeInviteApiV1InvitesInviteIdDeleteResponses = {
 };
 
 export type RevokeInviteApiV1InvitesInviteIdDeleteResponse = RevokeInviteApiV1InvitesInviteIdDeleteResponses[keyof RevokeInviteApiV1InvitesInviteIdDeleteResponses];
+
+export type ListItemsApiV1ItemsGetData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Type
+         */
+        type?: 'note' | 'link' | 'article' | 'idea' | 'quote' | 'resource' | 'file' | null;
+        /**
+         * Tag
+         */
+        tag?: string | null;
+        /**
+         * Favorite
+         */
+        favorite?: boolean;
+        /**
+         * Cursor
+         */
+        cursor?: string | null;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/items';
+};
+
+export type ListItemsApiV1ItemsGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ListItemsApiV1ItemsGetError = ListItemsApiV1ItemsGetErrors[keyof ListItemsApiV1ItemsGetErrors];
+
+export type ListItemsApiV1ItemsGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: ItemPage;
+};
+
+export type ListItemsApiV1ItemsGetResponse = ListItemsApiV1ItemsGetResponses[keyof ListItemsApiV1ItemsGetResponses];
+
+export type CreateItemApiV1ItemsPostData = {
+    body: ItemIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/items';
+};
+
+export type CreateItemApiV1ItemsPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateItemApiV1ItemsPostError = CreateItemApiV1ItemsPostErrors[keyof CreateItemApiV1ItemsPostErrors];
+
+export type CreateItemApiV1ItemsPostResponses = {
+    /**
+     * Successful Response
+     */
+    201: ItemOut;
+};
+
+export type CreateItemApiV1ItemsPostResponse = CreateItemApiV1ItemsPostResponses[keyof CreateItemApiV1ItemsPostResponses];
+
+export type DeleteItemApiV1ItemsItemIdDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Item Id
+         */
+        item_id: string;
+    };
+    query?: never;
+    url: '/api/v1/items/{item_id}';
+};
+
+export type DeleteItemApiV1ItemsItemIdDeleteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteItemApiV1ItemsItemIdDeleteError = DeleteItemApiV1ItemsItemIdDeleteErrors[keyof DeleteItemApiV1ItemsItemIdDeleteErrors];
+
+export type DeleteItemApiV1ItemsItemIdDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteItemApiV1ItemsItemIdDeleteResponse = DeleteItemApiV1ItemsItemIdDeleteResponses[keyof DeleteItemApiV1ItemsItemIdDeleteResponses];
+
+export type ReadItemApiV1ItemsItemIdGetData = {
+    body?: never;
+    path: {
+        /**
+         * Item Id
+         */
+        item_id: string;
+    };
+    query?: never;
+    url: '/api/v1/items/{item_id}';
+};
+
+export type ReadItemApiV1ItemsItemIdGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type ReadItemApiV1ItemsItemIdGetError = ReadItemApiV1ItemsItemIdGetErrors[keyof ReadItemApiV1ItemsItemIdGetErrors];
+
+export type ReadItemApiV1ItemsItemIdGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: ItemOut;
+};
+
+export type ReadItemApiV1ItemsItemIdGetResponse = ReadItemApiV1ItemsItemIdGetResponses[keyof ReadItemApiV1ItemsItemIdGetResponses];
+
+export type UpdateItemApiV1ItemsItemIdPatchData = {
+    body: ItemPatch;
+    path: {
+        /**
+         * Item Id
+         */
+        item_id: string;
+    };
+    query?: never;
+    url: '/api/v1/items/{item_id}';
+};
+
+export type UpdateItemApiV1ItemsItemIdPatchErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type UpdateItemApiV1ItemsItemIdPatchError = UpdateItemApiV1ItemsItemIdPatchErrors[keyof UpdateItemApiV1ItemsItemIdPatchErrors];
+
+export type UpdateItemApiV1ItemsItemIdPatchResponses = {
+    /**
+     * Successful Response
+     */
+    200: ItemOut;
+};
+
+export type UpdateItemApiV1ItemsItemIdPatchResponse = UpdateItemApiV1ItemsItemIdPatchResponses[keyof UpdateItemApiV1ItemsItemIdPatchResponses];
+
+export type RecordViewApiV1ItemsItemIdViewPostData = {
+    body?: never;
+    path: {
+        /**
+         * Item Id
+         */
+        item_id: string;
+    };
+    query?: never;
+    url: '/api/v1/items/{item_id}/view';
+};
+
+export type RecordViewApiV1ItemsItemIdViewPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RecordViewApiV1ItemsItemIdViewPostError = RecordViewApiV1ItemsItemIdViewPostErrors[keyof RecordViewApiV1ItemsItemIdViewPostErrors];
+
+export type RecordViewApiV1ItemsItemIdViewPostResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type RecordViewApiV1ItemsItemIdViewPostResponse = RecordViewApiV1ItemsItemIdViewPostResponses[keyof RecordViewApiV1ItemsItemIdViewPostResponses];
+
+export type ListTagsApiV1TagsGetData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/tags';
+};
+
+export type ListTagsApiV1TagsGetResponses = {
+    /**
+     * Response List Tags Api V1 Tags Get
+     *
+     * Successful Response
+     */
+    200: Array<TagOut>;
+};
+
+export type ListTagsApiV1TagsGetResponse = ListTagsApiV1TagsGetResponses[keyof ListTagsApiV1TagsGetResponses];
+
+export type CreateTagApiV1TagsPostData = {
+    body: TagIn;
+    path?: never;
+    query?: never;
+    url: '/api/v1/tags';
+};
+
+export type CreateTagApiV1TagsPostErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type CreateTagApiV1TagsPostError = CreateTagApiV1TagsPostErrors[keyof CreateTagApiV1TagsPostErrors];
+
+export type CreateTagApiV1TagsPostResponses = {
+    /**
+     * Successful Response
+     */
+    201: TagRef;
+};
+
+export type CreateTagApiV1TagsPostResponse = CreateTagApiV1TagsPostResponses[keyof CreateTagApiV1TagsPostResponses];
+
+export type DeleteTagApiV1TagsTagIdDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Tag Id
+         */
+        tag_id: string;
+    };
+    query?: never;
+    url: '/api/v1/tags/{tag_id}';
+};
+
+export type DeleteTagApiV1TagsTagIdDeleteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteTagApiV1TagsTagIdDeleteError = DeleteTagApiV1TagsTagIdDeleteErrors[keyof DeleteTagApiV1TagsTagIdDeleteErrors];
+
+export type DeleteTagApiV1TagsTagIdDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteTagApiV1TagsTagIdDeleteResponse = DeleteTagApiV1TagsTagIdDeleteResponses[keyof DeleteTagApiV1TagsTagIdDeleteResponses];
+
+export type RenameTagApiV1TagsTagIdPatchData = {
+    body: TagIn;
+    path: {
+        /**
+         * Tag Id
+         */
+        tag_id: string;
+    };
+    query?: never;
+    url: '/api/v1/tags/{tag_id}';
+};
+
+export type RenameTagApiV1TagsTagIdPatchErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type RenameTagApiV1TagsTagIdPatchError = RenameTagApiV1TagsTagIdPatchErrors[keyof RenameTagApiV1TagsTagIdPatchErrors];
+
+export type RenameTagApiV1TagsTagIdPatchResponses = {
+    /**
+     * Successful Response
+     */
+    200: TagRef;
+};
+
+export type RenameTagApiV1TagsTagIdPatchResponse = RenameTagApiV1TagsTagIdPatchResponses[keyof RenameTagApiV1TagsTagIdPatchResponses];

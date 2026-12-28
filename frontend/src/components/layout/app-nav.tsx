@@ -33,7 +33,11 @@ export function AppNav() {
           <ul className="contents md:block md:space-y-0.5">
             {items.map((key) => {
               const { href, icon: Icon } = sections[key];
-              const active = pathname === href || pathname.startsWith(`${href}/`);
+              // Item pages belong to the library.
+              const active =
+                pathname === href ||
+                pathname.startsWith(`${href}/`) ||
+                (key === "library" && pathname.startsWith("/items/"));
               return (
                 <li key={key}>
                   <Link
