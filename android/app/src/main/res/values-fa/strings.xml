@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="explain">این برنامه به یک سرور SecondBrain وصل می‌شود که خودتان یا کسی که به او اعتماد دارید اجرا کرده است. نشانی آن را بنویسید یا پیوند دعوت را بچسبانید.</string>
+    <string name="address_hint">192.168.1.20:8080</string>
+    <string name="connect">اتصال</string>
+    <string name="bad_address">این نشانی قابل استفاده نیست. سرورهای بیرون از شبکهٔ خانگی باید https داشته باشند.</string>
+    <string name="unreachable">دسترسی به سرور ممکن نشد. بررسی کنید سرور روشن باشد و گوشی به آن دسترسی داشته باشد.</string>
+    <string name="leave">از SecondBrain خارج می‌شوید؟</string>
+    <string name="exit">خروج</string>
+    <string name="change_server">تغییر سرور</string>
+</resources>

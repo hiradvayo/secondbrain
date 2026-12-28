@@ -8,6 +8,12 @@ with per-user isolation, both languages and the Docker stack work. Saving conten
 not built yet.
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the plan.
 
+## Download
+
+A ready-made server bundle and an Android app are on the
+[Releases page](https://github.com/hiradvayo/secondbrain/releases). The sections below are for building
+from source.
+
 ## Requirements
 
 - Docker with Compose. On a Mac: `brew install colima docker docker-compose docker-buildx`
@@ -83,6 +89,8 @@ not available there. This has not been tried yet.
 | `backend/` | FastAPI API and Celery worker |
 | `frontend/` | Next.js interface; texts are in `messages/en.json` and `messages/fa.json` |
 | `infra/` | Reverse proxy configuration |
+| `android/` | Android app: a client for a server you run |
+| `deploy/` | The downloadable server bundle |
 | `docs/` | Architecture and decisions |
 
 ## Configuration

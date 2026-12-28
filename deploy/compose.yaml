@@ -1,0 +1,103 @@
+# The downloadable edition: ready-made images, nothing to build.
+name: secondbrain
+
+x-backend: &backend
+  image: ghcr.io/hiradvayo/secondbrain-backend:__VERSION__
+  environment:
+    ENVIRONMENT: production
+    DATABASE_URL: postgresql+psycopg://secondbrain_app:${APP_DB_PASSWORD:?missing in .env}@db:5432/secondbrain
+    REDIS_URL: redis://redis:6379/0
+    PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+    COOKIE_SECURE: ${COOKIE_SECURE:-auto}
+    OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+    OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+
+services:
+  proxy:
+    image: caddy:2-alpine
+    ports: ["${BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-8080}:80"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro"]
+    depends_on:
+      backend: { condition: service_healthy }
+      frontend: { condition: service_healthy }
+    restart: unless-stopped
+
+  frontend:
+    image: ghcr.io/hiradvayo/secondbrain-frontend:__VERSION__
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/en').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  backend:
+    <<: *backend
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/live', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: ["celery", "-A", "app.worker.celery_app", "worker", "--loglevel=info", "--concurrency=1"]
+    depends_on:
+      redis: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    command: ["sh", "-c", "alembic upgrade head && python -m app.cli db-role"]
+    # Only this short-lived step holds the database owner's password.
+    environment:
+      DATABASE_URL: postgresql+psycopg://unused@db:5432/secondbrain
+      REDIS_URL: redis://redis:6379/0
+      MIGRATION_DATABASE_URL: postgresql+psycopg://secondbrain:${POSTGRES_PASSWORD:?missing in .env}@db:5432/secondbrain
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    depends_on:
+      db: { condition: service_healthy }
+
+  db:
+    image: pgvector/pgvector:1.0.0-pg18
+    environment:
+      POSTGRES_USER: secondbrain
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: secondbrain
+    volumes: ["postgres-data:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "secondbrain", "-d", "secondbrain"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis-data:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # The local AI engine. Started only when the setup script was told to include AI.
+  ollama:
+    profiles: ["ai"]
+    image: ollama/ollama:latest
+    volumes: ["ollama-models:/root/.ollama"]
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+  ollama-models:
