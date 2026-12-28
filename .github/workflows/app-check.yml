@@ -1,0 +1,46 @@
+# Takes a published release exactly as a user would, and joins the server from the Android app.
+name: Check a release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release to check, for example v0.2.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  phone-to-server:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Download the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --dir download
+      - name: Start the server from the download
+        run: |
+          cd download
+          sha256sum -c SHA256SUMS.txt
+          unzip -q "secondbrain-$TAG.zip"
+          sh "secondbrain-$TAG/start.sh" --no-ai
+      - name: Allow the emulator to use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Join from the Android app
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          script: sh scripts/app-check.sh "download/secondbrain-$TAG.apk" "download/secondbrain-$TAG"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: app-screens
+          path: "*.png"
