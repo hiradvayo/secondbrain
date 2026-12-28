@@ -13,7 +13,7 @@ x-backend: &backend
     REDIS_URL: redis://redis:6379/0
     LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
     OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
-    OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:14b}
+    OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3.5:4b}
 
 services:
   proxy:

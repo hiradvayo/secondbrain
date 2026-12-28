@@ -17,7 +17,7 @@ from source.
 ## Requirements
 
 - Docker with Compose. On a Mac: `brew install colima docker docker-compose docker-buildx`
-- Ollama with a model, for the assistant (optional): `ollama pull qwen2.5:14b`
+- Ollama with a model, for the assistant (optional): `ollama pull qwen3.5:4b`
 
 ## Start
 

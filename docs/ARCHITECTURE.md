@@ -117,7 +117,7 @@ Exact versions get locked in lockfiles in Phase 1.
 5. Check that every citation points to a chunk that was actually sent, then save it.
 
 **Providers**, chosen by environment variables. **Decided: local Ollama is the only provider built for now**
-(model `qwen2.5:14b`, configurable). No paid API is needed.
+(model `qwen3.5:4b`, configurable). No paid API is needed.
 
 | Provider | Cost | Status | Citations |
 |---|---|---|---|
@@ -366,7 +366,7 @@ Made on 2026-12-28.
 
 | # | Question | Decision |
 |---|---|---|
-| 1 | AI for the assistant | A local Ollama model (`qwen2.5:14b`). Claude is not used for now |
+| 1 | AI for the assistant | A local Ollama model (`qwen3.5:4b`, chosen to fit ordinary computers). Claude is not used for now |
 | 2 | Languages | Both English and Persian, **interface included** |
 | 3 | Note editor | Rich text, saved as Markdown |
 | 4 | Sign-up | Invite-only |

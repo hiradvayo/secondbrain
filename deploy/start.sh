@@ -1,5 +1,6 @@
 #!/bin/sh
-# Starts SecondBrain. Safe to run again. Options: --ai (include the local AI), --no-ai.
+# Starts SecondBrain and downloads everything it needs, the AI model included. Safe to run again.
+# Option: --no-ai skips the AI.
 set -eu
 cd "$(dirname "$0")"
 
@@ -9,11 +10,11 @@ if ! docker compose version >/dev/null 2>&1 || ! docker info >/dev/null 2>&1; th
 fi
 
 if [ ! -f .env ]; then
-  ai="${1:-}"
-  if [ -z "$ai" ]; then
-    printf 'Include the local AI? It downloads about 5 GB and needs 8 GB of memory. [y/N] '
-    read -r answer || answer=n
-    case "$answer" in [yY]*) ai=--ai ;; esac
+  # A new .env gets new passwords, which an existing database would refuse.
+  if docker volume inspect secondbrain_postgres-data >/dev/null 2>&1; then
+    echo "SecondBrain data from an earlier install was found, but there is no .env file here."
+    echo "Copy the .env file from your old SecondBrain folder into this one, then run this again."
+    exit 1
   fi
   secret() { od -An -N24 -tx1 /dev/urandom | tr -d ' \n'; }
   umask 077
@@ -24,8 +25,8 @@ if [ ! -f .env ]; then
     echo "# 127.0.0.1 = this computer only. 0.0.0.0 = also phones on your network."
     echo "BIND_ADDRESS=127.0.0.1"
     echo "PUBLIC_URL=http://localhost:8080"
-    echo "OLLAMA_MODEL=qwen2.5:3b"
-    if [ "$ai" = "--ai" ]; then echo "COMPOSE_PROFILES=ai"; fi
+    echo "OLLAMA_MODEL=qwen3.5:4b"
+    if [ "${1:-}" != "--no-ai" ]; then echo "COMPOSE_PROFILES=ai"; fi
   } > .env
 fi
 

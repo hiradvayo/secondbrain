@@ -1,5 +1,6 @@
-# Starts SecondBrain on Windows. Safe to run again. Options: -Ai, -NoAi.
-param([switch]$Ai, [switch]$NoAi)
+# Starts SecondBrain on Windows and downloads everything it needs, the AI model included.
+# Safe to run again. Option: -NoAi skips the AI.
+param([switch]$NoAi)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -16,8 +17,11 @@ function New-Secret {
 }
 
 if (-not (Test-Path .env)) {
-    if (-not $Ai -and -not $NoAi) {
-        $Ai = (Read-Host "Include the local AI? It downloads about 5 GB and needs 8 GB of memory. [y/N]") -match "^[yY]"
+    # A new .env gets new passwords, which an existing database would refuse.
+    if (docker volume ls --quiet --filter "name=^secondbrain_postgres-data$") {
+        Write-Host "SecondBrain data from an earlier install was found, but there is no .env file here."
+        Write-Host "Copy the .env file from your old SecondBrain folder into this one, then run this again."
+        exit 1
     }
     $lines = @(
         "POSTGRES_PASSWORD=$(New-Secret)",
@@ -26,9 +30,9 @@ if (-not (Test-Path .env)) {
         "# 127.0.0.1 = this computer only. 0.0.0.0 = also phones on your network.",
         "BIND_ADDRESS=127.0.0.1",
         "PUBLIC_URL=http://localhost:8080",
-        "OLLAMA_MODEL=qwen2.5:3b"
+        "OLLAMA_MODEL=qwen3.5:4b"
     )
-    if ($Ai) { $lines += "COMPOSE_PROFILES=ai" }
+    if (-not $NoAi) { $lines += "COMPOSE_PROFILES=ai" }
     $lines | Set-Content -Encoding ascii .env
 }
 

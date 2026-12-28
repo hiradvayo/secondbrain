@@ -31,7 +31,7 @@ class Settings(BaseSettings):
 
     llm_provider: Literal["ollama"] = "ollama"
     ollama_base_url: str = "http://host.docker.internal:11434"
-    ollama_model: str = "qwen2.5:14b"
+    ollama_model: str = "qwen3.5:4b"
 
 
 @lru_cache

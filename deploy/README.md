@@ -12,8 +12,11 @@ languages work. **Search, file uploads and the AI assistant are not built yet.**
    - **Linux:** `sh start.sh`
 3. Open the invitation link it prints and create your account.
 
-The first run downloads the app. Including the AI downloads about 5 GB more. The AI engine is installed
-ready for the assistant, which **does not use it yet**, so you can safely say no.
+The first run downloads everything by itself, the AI engine and its model included: several gigabytes,
+so allow time, and about 8 GB of memory. The assistant **does not use the AI yet**. To skip it, run
+`sh start.sh --no-ai` (Windows: `start.ps1 -NoAi`) the first time.
+
+**Updating:** copy the `.env` file from your old SecondBrain folder into the new one before starting.
 
 ## Use it from your phone
 

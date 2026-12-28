@@ -148,6 +148,7 @@ jobs:
           **Search, file uploads and the AI assistant are not built yet.**
 
           - **Server (Windows, Mac, Linux):** download the zip, then follow its README. Needs Docker.
+            Everything else, the AI model included, downloads by itself. Updating? Keep your .env file.
           - **Android app:** download the APK. It connects to a server you run; it has no server or AI inside.
           NOTES
           gh release create "$GITHUB_REF_NAME" secondbrain-* SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" \
