@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "title": "SecondBrain",
+    "description": "A personal knowledge space: save what matters, and find it again."
+  },
+  "language": {
+    "switchTo": "فارسی",
+    "label": "Change language"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "dashboard": "Dashboard",
+    "library": "Library",
+    "collections": "Collections",
+    "search": "Search",
+    "graph": "Graph",
+    "assistant": "Assistant",
+    "settings": "Settings",
+    "workspace": "Workspace",
+    "explore": "Explore",
+    "openApp": "Open app"
+  },
+  "landing": {
+    "badge": "In development",
+    "title": "Everything you save, ready when you need it",
+    "intro": "Notes, links, PDFs and ideas in one library. Organize them, connect them, and ask questions about them.",
+    "cta": "Open the app",
+    "planned": "What we're building",
+    "features": {
+      "find": {
+        "title": "Search by meaning",
+        "body": "Describe what you remember. The exact words are not needed.",
+        "query": "why we forget things",
+        "result": "Notes on spaced repetition"
+      },
+      "ask": {
+        "title": "Answers with sources",
+        "body": "Ask about your own library and open the item behind each answer.",
+        "question": "How often should I review?",
+        "answer": "After a day, then a week, then a month."
+      },
+      "organize": {
+        "title": "Tags and collections",
+        "body": "One item can live in several places at once.",
+        "tags": {
+          "a": "learning",
+          "b": "research",
+          "c": "to read",
+          "d": "design"
+        }
+      },
+      "connect": {
+        "title": "A map of your ideas",
+        "body": "Link related items and follow the thread."
+      }
+    },
+    "footer": "Accounts are invite-only."
+  },
+  "planned": {
+    "label": "Not built yet",
+    "phase": "Arrives in phase {phase}.",
+    "dashboard": "Your recent items, favorites, collections and quick capture will live here.",
+    "library": "Everything you save: notes, links, articles, files, ideas, quotes and resources.",
+    "collections": "Group items by topic. One item can belong to several collections.",
+    "search": "Find items by words, tags and type, and later by meaning.",
+    "graph": "See how your items connect, and add or remove connections.",
+    "assistant": "Ask questions about your library and open the sources behind each answer."
+  },
+  "settings": {
+    "intro": "Account settings arrive in phase 2. For now you can check that the services are running.",
+    "status": "System status",
+    "database": "Database",
+    "queue": "Job queue",
+    "ai": "Local AI model",
+    "ok": "Running",
+    "unavailable": "Not available",
+    "checking": "Checking…",
+    "failed": "Could not reach the server.",
+    "retry": "Check again"
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "home": "Go to the start page"
+  },
+  "preview": {
+    "label": "Design preview with sample content. The app is still being built.",
+    "items": {
+      "memory": {
+        "title": "Notes on spaced repetition",
+        "kind": "Note"
+      },
+      "article": {
+        "title": "How to read a research paper",
+        "kind": "Article"
+      },
+      "pdf": {
+        "title": "Thinking in Systems, chapter 1",
+        "kind": "PDF"
+      },
+      "idea": {
+        "title": "A weekly review ritual",
+        "kind": "Idea"
+      },
+      "quote": {
+        "title": "“The faintest ink beats the best memory.”",
+        "kind": "Quote"
+      }
+    },
+    "body1": "Reviewing just before you forget makes the memory last longer. Each review can wait longer than the one before.",
+    "body2": "A simple schedule: one day, one week, one month.",
+    "linked": "Linked items"
+  }
+}

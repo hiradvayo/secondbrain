@@ -1,0 +1,89 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* v1 is dark only. Every colour is a token, so a light theme can be added later. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Geist has no Persian letters, so those fall through to Vazirmatn. */
+  --font-sans: "Geist Variable", "Vazirmatn Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-olive: var(--olive);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #101010;
+  --surface: #161615;
+  --foreground: #eeebe3;
+  --card: #181817;
+  --card-foreground: #eeebe3;
+  --popover: #181817;
+  --popover-foreground: #eeebe3;
+  /* Buttons are warm cream; gold and olive are only small accents. */
+  --primary: #eeebe3;
+  --primary-foreground: #141413;
+  --secondary: #222220;
+  --secondary-foreground: #eeebe3;
+  --muted: #1f1f1d;
+  --muted-foreground: #97948b;
+  --accent: #222220;
+  --accent-foreground: #eeebe3;
+  --gold: #c4ab6e;
+  --olive: #939a6c;
+  --destructive: #e0806a;
+  --border: #272725;
+  --input: #363633;
+  --ring: #c4ab6e;
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* Tight tracking suits Latin headings but breaks the joining of Persian letters. */
+  [dir="ltr"] :is(h1, h2, h3) {
+    letter-spacing: -0.025em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

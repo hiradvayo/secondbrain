@@ -1,0 +1,9 @@
+{
+  "name": "SecondBrain",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": {} },
+  "forwardPorts": [8080],
+  "portsAttributes": { "8080": { "label": "SecondBrain" } },
+  "onCreateCommand": "test -f .env || sed \"s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=$(openssl rand -hex 24)/\" .env.example > .env",
+  "postStartCommand": "docker compose up --build --detach --wait"
+}
