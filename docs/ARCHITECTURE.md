@@ -345,7 +345,7 @@ Tests are written inside every phase, not saved for Phase 10.
 | Reading another user's data | Scoped queries, composite keys, row-level security, two-user tests for every endpoint |
 | Password guessing, account discovery | Rate limits per IP and account; identical error messages |
 | Session theft | `HttpOnly`, `Secure`, `SameSite=Lax`; expiry; revocation |
-| Cross-site request forgery | Origin check plus CSRF token on changing requests |
+| Cross-site request forgery | Origin check on every changing request, plus a CSRF token when signed in |
 | XSS through notes, imported files or web pages | Sanitized Markdown, no raw HTML, only `http(s)` links, Content Security Policy |
 | SSRF through saved links | Allow only `http(s)` on standard ports; block private, loopback and metadata addresses; connect to the checked address; re-check every redirect; size and time limits |
 | Malicious uploads | Check real file type, size and page limits, random storage names, worker time and memory limits |

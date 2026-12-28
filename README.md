@@ -3,8 +3,9 @@
 A personal knowledge space: save notes, links, documents, ideas and quotes, and find them again.
 English and Persian. AI runs locally through [Ollama](https://ollama.com).
 
-**Status: phase 1 of 10 (foundation).** The landing page, app frame, both languages, service health
-checks and the Docker stack work. Saving content, accounts and the assistant are not built yet.
+**Status: phase 2 of 10 (accounts).** Invite-only accounts, sign-in, device management, the database
+with per-user isolation, both languages and the Docker stack work. Saving content and the assistant are
+not built yet.
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the plan.
 
 ## Requirements
@@ -19,7 +20,7 @@ colima start --cpu 4 --memory 4 --disk 30   # macOS with Colima only
 ```
 
 ```bash
-cp .env.example .env    # then set POSTGRES_PASSWORD
+cp .env.example .env    # then set POSTGRES_PASSWORD and APP_DB_PASSWORD
 ```
 
 ```bash
@@ -29,6 +30,14 @@ docker compose up --build --detach --wait
 Open <http://localhost:8080>. Persian is at <http://localhost:8080/fa>.
 Service status is on the Settings page. API docs (development only): <http://localhost:8080/api/docs>.
 
+Create the first (administrator) account: run this and open the link it prints.
+
+```bash
+docker compose exec backend python -m app.cli bootstrap
+```
+
+Further people are invited from **Settings → Invitations**.
+
 Stop with `docker compose down`. Your data stays in Docker volumes;
 `docker compose down --volumes` deletes it.
 
@@ -37,7 +46,20 @@ Stop with `docker compose down`. Your data stays in Docker volumes;
 Backend (needs [uv](https://docs.astral.sh/uv/)):
 
 ```bash
-cd backend && uv run pytest && uv run ruff check . && uv run ruff format --check .
+docker compose -f compose.test.yaml up --detach --wait
+```
+
+```bash
+cd backend
+export TEST_DATABASE_OWNER_URL=postgresql+psycopg://secondbrain:test-owner-password@127.0.0.1:55432/secondbrain
+export TEST_REDIS_URL=redis://127.0.0.1:56379/0
+uv run pytest && uv run ruff check . && uv run ruff format --check .
+```
+
+After changing the API, regenerate the frontend's types:
+
+```bash
+cd backend && DATABASE_URL=x REDIS_URL=x uv run python -m app.cli openapi > openapi.json && cd ../frontend && npm run api:types
 ```
 
 Frontend (needs Node 26):

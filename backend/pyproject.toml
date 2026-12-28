@@ -5,11 +5,12 @@ description = "SecondBrain API and background worker"
 requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.20,<2",
+    "argon2-cffi>=25.1,<26",
     "celery[redis]>=5.7,<6",
     "fastapi>=0.169,<0.170",
     "httpx>=0.28",
     "psycopg[binary]>=3.3,<4",
-    "pydantic>=2.14,<3",
+    "pydantic[email]>=2.14,<3",
     "pydantic-settings>=2.16,<3",
     "sqlalchemy[asyncio]>=2.1,<3",
     "uvicorn[standard]>=0.58",
@@ -34,4 +35,4 @@ target-version = "py314"
 select = ["E", "F", "I", "UP", "B", "ASYNC", "S"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
+"tests/**" = ["S101", "S105", "S106"]

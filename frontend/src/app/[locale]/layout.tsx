@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { QueryProvider } from "@/components/query-provider";
 import { directionOf, routing } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -32,7 +33,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} dir={direction} className="dark">
       <body className="min-h-dvh">
         <NextIntlClientProvider>
-          <DirectionProvider direction={direction}>{children}</DirectionProvider>
+          <DirectionProvider direction={direction}>
+            <QueryProvider>{children}</QueryProvider>
+          </DirectionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

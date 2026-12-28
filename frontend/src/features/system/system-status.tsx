@@ -35,7 +35,7 @@ export function SystemStatus() {
   };
 
   return (
-    <section aria-labelledby="status-title" className="mt-6 rounded-xl border bg-card p-5 text-sm">
+    <section aria-labelledby="status-title" className="rounded-xl border bg-card p-5 text-sm">
       <div className="flex items-center justify-between gap-4">
         <h2 id="status-title" className="font-semibold">
           {t("status")}

@@ -5,7 +5,11 @@ x-backend: &backend
   image: secondbrain-backend
   environment:
     ENVIRONMENT: ${ENVIRONMENT:-development}
-    DATABASE_URL: postgresql+psycopg://secondbrain:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/secondbrain
+    # The application connects as a restricted role, so per-user isolation is enforced by the database.
+    DATABASE_URL: postgresql+psycopg://secondbrain_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}@db:5432/secondbrain
+    PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+    ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+    COOKIE_SECURE: ${COOKIE_SECURE:-auto}
     REDIS_URL: redis://redis:6379/0
     LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
     OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
@@ -60,7 +64,13 @@ services:
 
   migrate:
     <<: *backend
-    command: ["alembic", "upgrade", "head"]
+    command: ["sh", "-c", "alembic upgrade head && python -m app.cli db-role"]
+    # Only this short-lived step holds the database owner's password.
+    environment:
+      DATABASE_URL: postgresql+psycopg://unused@db:5432/secondbrain
+      REDIS_URL: redis://redis:6379/0
+      MIGRATION_DATABASE_URL: postgresql+psycopg://secondbrain:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/secondbrain
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
     depends_on:
       db: { condition: service_healthy }
 
